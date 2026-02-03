@@ -24,7 +24,27 @@ app.get('/api/hello', function (req, res) {
   res.json({ greeting: 'hello API' });
 });
 
+// Request Header Parser API
+app.get('/api/whoami', function (req, res) {
+  const userAgent = req.headers['user-agent'];
+
+  // Learning-only parsing (safe)
+  if (userAgent && userAgent.includes('(')) {
+    const os = userAgent.split('(')[1].split(')')[0];
+    console.log('Parsed OS:', os);
+  }
+
+  res.json({
+    ipaddress: req.ip,
+    language: req.headers['accept-language'],
+    software: userAgent
+  });
+});
+
+
 // listen for requests :)
 var listener = app.listen(process.env.PORT || 3000, function () {
   console.log('Your app is listening on port ' + listener.address().port);
 });
+
+
